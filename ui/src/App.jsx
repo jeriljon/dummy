@@ -1,7 +1,23 @@
 import { useEffect, useState } from "react";
-import './App.css'
+import "./App.css";
 
-function App() {
+function Header({ message, error }) {
+  return (
+    <header className="site-header">
+      <h1>{error || message}</h1>
+    </header>
+  );
+}
+
+function Body() {
+  return <main className="site-body" aria-label="Main content"></main>;
+}
+
+function Footer() {
+  return <footer className="site-footer" aria-label="Footer"></footer>;
+}
+
+export default function App() {
   const [message, setMessage] = useState("Loading...");
   const [error, setError] = useState("");
 
@@ -18,12 +34,10 @@ function App() {
   }, []);
 
   return (
-    <>
-      <main style={{ padding: "2rem", fontFamily: "sans-serif" }}>
-        <h1>{error || message}</h1>
-    </main>
-    </>
-  )
+    <div className="landing-page">
+      <Header message={message} error={error} />
+      <Body />
+      <Footer />
+    </div>
+  );
 }
-
-export default App
